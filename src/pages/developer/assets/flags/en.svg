@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
+  <defs>
+    <clipPath id="british"><path d="M0 0v40h60z"/></clipPath>
+    <clipPath id="american"><path d="M0 0h60v40z"/></clipPath>
+    <pattern id="stripes" width="60" height="6.153846" patternUnits="userSpaceOnUse">
+      <path fill="#b22234" d="M0 0h60v3.076923H0z"/>
+    </pattern>
+    <path id="star" fill="#fff" d="m0-1 .224.691h.727l-.588.427.225.691L0 .382l-.588.427.225-.691-.588-.427h.727Z"/>
+  </defs>
+  <g clip-path="url(#british)">
+    <path fill="#012169" d="M0 0h60v40H0z"/>
+    <g transform="scale(1 1.333333)">
+      <path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/>
+      <path fill="#c8102e" d="M0 0h4l26 13V15ZM60 0v2L34 15h-4ZM60 30h-4L30 17v-2ZM0 30v-2l26-13h4Z"/>
+      <path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/>
+      <path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/>
+    </g>
+  </g>
+  <g clip-path="url(#american)">
+    <path fill="#fff" d="M0 0h60v40H0z"/>
+    <path fill="url(#stripes)" d="M0 0h60v40H0z"/>
+    <path fill="#3c3b6e" d="M0 0h24v21.538462H0z"/>
+    <use href="#star" x="2" y="2.154"/>
+    <use href="#star" x="6" y="2.154"/>
+    <use href="#star" x="10" y="2.154"/>
+    <use href="#star" x="14" y="2.154"/>
+    <use href="#star" x="18" y="2.154"/>
+    <use href="#star" x="22" y="2.154"/>
+    <use href="#star" x="4" y="4.308"/>
+    <use href="#star" x="8" y="4.308"/>
+    <use href="#star" x="12" y="4.308"/>
+    <use href="#star" x="16" y="4.308"/>
+    <use href="#star" x="20" y="4.308"/>
+    <use href="#star" x="2" y="6.462"/>
+    <use href="#star" x="6" y="6.462"/>
+    <use href="#star" x="10" y="6.462"/>
+    <use href="#star" x="14" y="6.462"/>
+    <use href="#star" x="18" y="6.462"/>
+    <use href="#star" x="22" y="6.462"/>
+    <use href="#star" x="4" y="8.615"/>
+    <use href="#star" x="8" y="8.615"/>
+    <use href="#star" x="12" y="8.615"/>
+    <use href="#star" x="16" y="8.615"/>
+    <use href="#star" x="20" y="8.615"/>
+    <use href="#star" x="2" y="10.769"/>
+    <use href="#star" x="6" y="10.769"/>
+    <use href="#star" x="10" y="10.769"/>
+    <use href="#star" x="14" y="10.769"/>
+    <use href="#star" x="18" y="10.769"/>
+    <use href="#star" x="22" y="10.769"/>
+    <use href="#star" x="4" y="12.923"/>
+    <use href="#star" x="8" y="12.923"/>
+    <use href="#star" x="12" y="12.923"/>
+    <use href="#star" x="16" y="12.923"/>
+    <use href="#star" x="20" y="12.923"/>
+    <use href="#star" x="2" y="15.077"/>
+    <use href="#star" x="6" y="15.077"/>
+    <use href="#star" x="10" y="15.077"/>
+    <use href="#star" x="14" y="15.077"/>
+    <use href="#star" x="18" y="15.077"/>
+    <use href="#star" x="22" y="15.077"/>
+    <use href="#star" x="4" y="17.231"/>
+    <use href="#star" x="8" y="17.231"/>
+    <use href="#star" x="12" y="17.231"/>
+    <use href="#star" x="16" y="17.231"/>
+    <use href="#star" x="20" y="17.231"/>
+    <use href="#star" x="2" y="19.385"/>
+    <use href="#star" x="6" y="19.385"/>
+    <use href="#star" x="10" y="19.385"/>
+    <use href="#star" x="14" y="19.385"/>
+    <use href="#star" x="18" y="19.385"/>
+    <use href="#star" x="22" y="19.385"/>
+  </g>
+  <path stroke="#fff" stroke-opacity=".6" stroke-width=".6" d="M0 0 60 40"/>
+</svg>

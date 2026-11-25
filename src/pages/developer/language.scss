@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+	.language-text-reveal {
+		animation: language-text-reveal 420ms ease-out;
+	}
+}
+
+@keyframes language-text-reveal {
+	from { -webkit-text-fill-color: transparent; }
+	to { -webkit-text-fill-color: currentColor; }
+}
