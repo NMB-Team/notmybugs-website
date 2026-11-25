@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
+import copy from '../../content/en/home.json'
 import { preventProtectedAssetAction } from '../../shared/protectAsset'
 import './SiteFooter.scss'
 
-const STATUS_MESSAGES = ['Coming soon', 'Work in progress']
+const STATUS_MESSAGES = copy.status
 const TYPE_SPEED_MS = 70
 const DELETE_SPEED_MS = 45
 const CYCLE_MS = 5000
-const START_DELAY_MS = 1400
+const START_DELAY_MS = 200
 
 type SiteFooterProps = {
 	isStarted: boolean
+	statusStarted: boolean
 }
 
-function TypewriterStatus({ isStarted }: SiteFooterProps) {
+function TypewriterStatus({ isStarted }: Pick<SiteFooterProps, 'isStarted'>) {
 	const [messageIndex, setMessageIndex] = useState(0)
 	const [visibleLength, setVisibleLength] = useState(0)
 	const [isDeleting, setIsDeleting] = useState(false)
@@ -77,26 +79,32 @@ function TypewriterStatus({ isStarted }: SiteFooterProps) {
 	)
 }
 
-export default function SiteFooter({ isStarted }: SiteFooterProps) {
+export default function SiteFooter({ isStarted, statusStarted }: SiteFooterProps) {
 	return (
-		<footer className={`site-footer${isStarted ? ' site-footer--started' : ''}`}>
-			<img
-				className='footer-logo'
-				src='/NMB-logo.png'
-				alt='NMB Team'
-				draggable={false}
-				onContextMenu={preventProtectedAssetAction}
-				onCopy={preventProtectedAssetAction}
-				onDragStart={preventProtectedAssetAction}
-			/>
-			<TypewriterStatus isStarted={isStarted} />
-			<div className='footer-meta'>
-				<a href='mailto:notmybugs.team@gmail.com'>notmybugs.team@gmail.com</a>
-				<a href='https://github.com/NMB-Team' target='_blank' rel='noreferrer'>
-					GitHub
-				</a>
-				<span>© 2026 NMB Team</span>
+		<>
+			<div className={`home-branding${isStarted ? ' home-branding--started' : ''}`}>
+				<img
+					className='footer-logo'
+					width={1846}
+					height={954}
+					src={`${import.meta.env.BASE_URL}NMB-logo.png`}
+					alt={copy.teamName}
+					draggable={false}
+					onContextMenu={preventProtectedAssetAction}
+					onCopy={preventProtectedAssetAction}
+					onDragStart={preventProtectedAssetAction}
+				/>
+				<TypewriterStatus isStarted={statusStarted} />
 			</div>
-		</footer>
+			<footer className='site-footer'>
+				<div className='footer-meta'>
+					<a href={`mailto:${copy.email}`}>{copy.email}</a>
+					<a href='https://github.com/NMB-Team' target='_blank' rel='noreferrer'>
+						{copy.github}
+					</a>
+					<span>{copy.copyright}</span>
+				</div>
+			</footer>
+		</>
 	)
 }

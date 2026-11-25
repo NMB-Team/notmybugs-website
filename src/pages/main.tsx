@@ -1,4 +1,7 @@
 import { renderPage } from '../app/renderPage'
+import { setupPortalTransition } from '../app/portalTransition'
 import HomePage from './home/HomePage'
 
-renderPage(<HomePage />)
+const fromPortal = setupPortalTransition('./developer/')
+
+renderPage(<HomePage fromPortal={fromPortal} />)

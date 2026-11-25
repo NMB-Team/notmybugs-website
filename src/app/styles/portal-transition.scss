@@ -1,0 +1,120 @@
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+
+::view-transition-old(root) {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:is([data-portal-transition='enter'], [data-portal-transition='exit']) :is(.site-shell, .developer-hub)::after {
+		content: '';
+		position: fixed;
+		z-index: 10;
+		inset: 0;
+		pointer-events: none;
+		background: #030503;
+	}
+
+	:is([data-portal-transition='enter'], [data-portal-transition='exit']) {
+		.site-shell > .developer-link,
+		.site-shell > .home-scene,
+		.site-shell > .home-branding,
+		.developer-hub > .site-header,
+		.developer-hub .home-hero,
+		.developer-hub #projects > .section-head,
+		.developer-hub .product-entry {
+			--portal-delay: calc(var(--portal-stagger) * var(--portal-step, 0) + var(--portal-offset, 0ms));
+			animation: var(--portal-motion) var(--portal-duration) var(--portal-ease) var(--portal-delay) var(--portal-fill);
+		}
+
+		.site-shell > .developer-link,
+		.developer-hub > .site-header {
+			--portal-y: -14px;
+		}
+
+		.site-shell > .home-scene,
+		.developer-hub .home-hero {
+			--portal-step: 1;
+		}
+
+		.developer-hub #projects > .section-head {
+			--portal-step: 2;
+		}
+
+		.developer-hub .product-entry {
+			--portal-step: 3;
+			--portal-x: -18px;
+			--portal-y: 6px;
+			&:nth-of-type(even) { --portal-x: 18px; }
+			&:nth-of-type(2) { --portal-step: 4; }
+			&:nth-of-type(3) { --portal-step: 5; }
+			&:nth-of-type(n + 4) { --portal-step: 6; }
+		}
+
+		.site-shell > .home-branding { --portal-step: 2; }
+	}
+
+	[data-portal-transition='enter'] {
+		--portal-motion: portal-assemble;
+		--portal-duration: 350ms;
+		--portal-stagger: 45ms;
+		--portal-ease: cubic-bezier(.2, .75, .25, 1);
+		--portal-fill: backwards;
+
+		:is(.site-shell, .developer-hub)::after {
+			animation: portal-backdrop-in 300ms ease-out both;
+		}
+	}
+
+	[data-portal-transition='exit'] {
+		--portal-motion: portal-disassemble;
+		--portal-duration: 150ms;
+		--portal-stagger: -18ms;
+		--portal-ease: ease-in;
+		--portal-fill: both;
+
+		:is(.site-shell, .developer-hub)::after {
+			animation: portal-backdrop-out 190ms ease-in 90ms both;
+		}
+	}
+
+	[data-portal-transition='exit'] .site-shell { --portal-offset: 36ms; }
+	[data-portal-transition='exit'] .developer-hub { --portal-offset: 126ms; }
+}
+
+@keyframes portal-backdrop-in {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+
+@keyframes portal-backdrop-out {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes portal-assemble {
+	from {
+		opacity: 0;
+		transform: translate(var(--portal-x, 0), var(--portal-y, 14px));
+	}
+}
+
+@keyframes portal-disassemble {
+	to {
+		opacity: 0;
+		transform: translate(var(--portal-x, 0), var(--portal-y, 14px));
+	}
+}

@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 
-const MODEL_PATH = '/models/NMB-logo.glb'
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/NMB-logo.glb`
 const FRONT_FACE_ROTATION_X = -Math.PI * 0.5
 const SCREEN_Y_FLIP_SCALE = [1, -1, 1] as const
 const LOGO_MATERIAL = new THREE.MeshStandardMaterial({
@@ -30,6 +30,7 @@ type PointerState = {
 
 type LogoModelProps = {
 	modelPath?: string
+	onReady: () => void
 }
 
 function getTargetSize(viewport: { width: number; height: number }) {
@@ -44,7 +45,7 @@ function getTargetSize(viewport: { width: number; height: number }) {
 	)
 }
 
-export default function LogoModel({ modelPath = MODEL_PATH }: LogoModelProps) {
+export default function LogoModel({ modelPath = MODEL_PATH, onReady }: LogoModelProps) {
 	const groupRef = useRef<THREE.Group>(null)
 	const dragRef = useRef<DragState>({
 		active: false,
@@ -108,7 +109,9 @@ export default function LogoModel({ modelPath = MODEL_PATH }: LogoModelProps) {
 		const box = new THREE.Box3().setFromObject(model)
 		const center = box.getCenter(new THREE.Vector3())
 		model.position.set(-center.x, -center.y, -center.z)
-	}, [model])
+
+		onReady()
+	}, [model, onReady])
 
 	useEffect(() => {
 		const canvas = gl.domElement

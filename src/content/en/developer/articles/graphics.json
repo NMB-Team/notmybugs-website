@@ -1,0 +1,17 @@
+{
+  "intro.heading": "Graphics backends",
+  "intro.summary": "LIMEN can run without a GPU or use a separate graphics backend. Choose a driver based on the app and its target platforms.",
+  "drivers.heading": "Drivers and guides",
+  "drivers.row.None.description": "Windows, system events, and input. No GPU required.",
+  "drivers.row.OpenGL.description": "OpenGL context and rendering commands.",
+  "drivers.row.Vulkan.description": "Explicit control over the GPU and graphics resources.",
+  "drivers.row.D3D11.description": "Direct3D 11 graphics on Windows.",
+  "drivers.row.D3D12.description": "Direct3D 12 graphics on Windows.",
+  "drivers.row.Metal.description": "Apple Metal rendering and compute through the optional metal.limen module.",
+  "select-driver.heading": "Choose a driver at startup",
+  "select-driver.paragraph": "<code>Platform.init()</code> takes a preferred driver. If you allow multiple backends, LIMEN can fall back to one the system supports. Read <code>Platform.graphicsDriver</code> to see which driver was selected.",
+  "select-driver.paragraph2": "If your app requires OpenGL, pass a list of supported drivers:",
+  "metal.heading": "Metal on Apple platforms",
+  "metal.paragraph": "Build the optional <code>metal.limen</code> module on an Apple target with <code>LIMEN_BUILD_METAL=ON</code> (disabled by default). It links Foundation, Metal, and QuartzCore and exposes device, command-buffer, buffer, texture, render-pipeline, and compute operations through <code>limen.metal.MetalNative</code>.",
+  "metal.selection": "Explicitly allow Metal when initializing: <code>Platform.init(GraphicsDriver.Metal, [GraphicsDriver.Metal])</code>. The default supported-driver mask does not include Metal. Ship <code>metal.limen</code> alongside <code>limen.hdll</code>."
+}
